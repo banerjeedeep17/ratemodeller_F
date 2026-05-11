@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Bidgely Rate Model Generator</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <!-- Bidgely SVG logo -->
+    <svg class="logo-svg" viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
+      <!-- cloud shape -->
+      <path d="M54 44H18a14 14 0 01-3-27.6A18 18 0 0150 20a10 10 0 017 17z"
+            fill="none" stroke="#3d4f6b" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- bars -->
+      <rect x="22" y="28" width="5" height="10" rx="1" fill="#4A9FD4"/>
+      <rect x="29" y="22" width="5" height="16" rx="1" fill="#4A9FD4"/>
+      <rect x="36" y="18" width="5" height="20" rx="1" fill="#4A9FD4"/>
+      <rect x="43" y="24" width="5" height="14" rx="1" fill="#4A9FD4"/>
+      <!-- plug -->
+      <line x1="54" y1="44" x2="60" y2="50" stroke="#3d4f6b" stroke-width="3" stroke-linecap="round"/>
+      <rect x="57" y="50" width="8" height="5" rx="1" fill="#3d4f6b"/>
+      <line x1="59" y1="55" x2="59" y2="58" stroke="#3d4f6b" stroke-width="2" stroke-linecap="round"/>
+      <line x1="63" y1="55" x2="63" y2="58" stroke="#3d4f6b" stroke-width="2" stroke-linecap="round"/>
+      <!-- wordmark -->
+      <text x="78" y="42" font-family="'Segoe UI',sans-serif" font-size="26" font-weight="700" fill="#3d4f6b">bidgely</text>
+    </svg>
+    <div class="topnav-right">
+      <span class="nav-badge">Rate Model Generator</span>
+    </div>
+  </div>
+</nav>
+
+<div class="app">
+
+  <!-- Tab bar -->
+  <div class="tab-bar">
+    <button class="tab active" data-tab="converter">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      PDF to Excel
+    </button>
+    <button class="tab" data-tab="settings">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Admin Settings
+    </button>
+  </div>
+
+  <!-- ── TAB 1: Converter ── -->
+  <main id="tab-converter" class="tab-content active">
+
+    <div class="hero-card">
+      <div class="hero-icon">
+        <svg width="36" height="36" fill="none" stroke="#4A9FD4" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <div>
+        <h2>Utility Tariff PDF → Bidgely Excel</h2>
+        <p class="subtitle">Upload any utility rate schedule PDF. Claude AI extracts every rate component and outputs a colour-coded, Bidgely-format Excel file instantly.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="upload-zone" id="uploadZone">
+        <div class="upload-icon-wrap">
+          <svg width="40" height="40" fill="none" stroke="#4A9FD4" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <p class="upload-main">Drag &amp; drop your PDF here</p>
+        <p class="upload-sub">or <label for="fileInput" class="link">browse to upload</label></p>
+        <input type="file" id="fileInput" accept=".pdf" hidden/>
+        <div class="upload-tag">PDF · Utility Tariff Rate Schedules</div>
+      </div>
+
+      <div id="fileInfo" class="file-chip hidden">
+        <svg width="16" height="16" fill="none" stroke="#4A9FD4" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span id="fileName"></span>
+        <button id="removeFile" class="chip-remove" title="Remove">&#10005;</button>
+      </div>
+
+      <button id="convertBtn" class="btn-primary" disabled>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Generate Excel Rate Model
+      </button>
+
+      <div id="statusArea" class="status-area hidden">
+        <div class="spinner" id="spinnerEl"></div>
+        <span id="statusText">Processing...</span>
+      </div>
+
+      <div id="resultArea" class="result-area hidden">
+        <div class="result-banner">
+          <svg width="20" height="20" fill="none" stroke="#16a34a" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Excel file generated successfully!
+        </div>
+        <button id="downloadBtn" class="btn-download">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Excel
+        </button>
+      </div>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Upload PDF</strong>
+          <span>Any utility tariff rate schedule (Entergy, Indiana Michigan Power, etc.)</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>AI Extraction</strong>
+          <span>Claude reads every rate component, season, tier, and TOU window</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Download Excel</strong>
+          <span>Colour-coded, Bidgely-format .xlsx ready for immediate use</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── TAB 2: Admin Settings ── -->
+  <main id="tab-settings" class="tab-content">
+    <div class="card settings-card">
+      <div class="settings-header">
+        <svg width="22" height="22" fill="none" stroke="#4A9FD4" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        <div>
+          <h2>Admin Settings</h2>
+          <p class="subtitle">API credentials and model configuration. Stored locally in your browser.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="form-section">
+        <div class="form-label-row">
+          <label for="apiKey">Anthropic API Key</label>
+          <a href="https://console.anthropic.com" target="_blank" class="ext-link">Get key ↗</a>
+        </div>
+        <div class="input-with-toggle">
+          <input type="password" id="apiKey" placeholder="sk-ant-api03-..." autocomplete="off"/>
+          <button class="toggle-btn" id="toggleKey">Show</button>
+        </div>
+        <span class="hint">Never leaves your browser — sent directly to Anthropic's API.</span>
+      </div>
+
+      <div class="form-section">
+        <label for="modelSelect">Claude Model</label>
+        <select id="modelSelect">
+          <option value="claude-sonnet-4-20250514">Claude Sonnet 4 — Recommended</option>
+          <option value="claude-opus-4-5">Claude Opus 4.5 — Most powerful</option>
+          <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5 — Fastest</option>
+        </select>
+      </div>
+
+      <div class="form-section">
+        <label for="maxTokens">Max Tokens</label>
+        <input type="number" id="maxTokens" value="4096" min="1000" max="8192"/>
+        <span class="hint">Recommended: 4096. Increase for very complex tariffs.</span>
+      </div>
+
+      <div class="form-section">
+        <label for="systemPrompt">Custom System Prompt <span class="opt-badge">optional</span></label>
+        <textarea id="systemPrompt" rows="6" placeholder="Leave blank to use the default Bidgely rate model extraction prompt..."></textarea>
+        <span class="hint">Override the built-in prompt if you need custom extraction behaviour.</span>
+      </div>
+
+      <div class="form-actions">
+        <button id="saveSettings" class="btn-primary" style="width:auto;padding:.6rem 1.75rem">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Save Settings
+        </button>
+        <button id="clearSettings" class="btn-ghost">Clear All</button>
+      </div>
+      <div id="saveStatus" class="save-status hidden"></div>
+    </div>
+  </main>
+
+</div><!-- .app -->
+
+<footer class="app-footer">
+  <span>Powered by</span>
+  <svg width="72" height="20" viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M54 44H18a14 14 0 01-3-27.6A18 18 0 0150 20a10 10 0 017 17z" fill="none" stroke="#3d4f6b" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="22" y="28" width="5" height="10" rx="1" fill="#4A9FD4"/>
+    <rect x="29" y="22" width="5" height="16" rx="1" fill="#4A9FD4"/>
+    <rect x="36" y="18" width="5" height="20" rx="1" fill="#4A9FD4"/>
+    <rect x="43" y="24" width="5" height="14" rx="1" fill="#4A9FD4"/>
+    <line x1="54" y1="44" x2="60" y2="50" stroke="#3d4f6b" stroke-width="3" stroke-linecap="round"/>
+    <rect x="57" y="50" width="8" height="5" rx="1" fill="#3d4f6b"/>
+    <line x1="59" y1="55" x2="59" y2="58" stroke="#3d4f6b" stroke-width="2" stroke-linecap="round"/>
+    <line x1="63" y1="55" x2="63" y2="58" stroke="#3d4f6b" stroke-width="2" stroke-linecap="round"/>
+    <text x="78" y="42" font-family="'Segoe UI',sans-serif" font-size="26" font-weight="700" fill="#3d4f6b">bidgely</text>
+  </svg>
+</footer>
+
+<script src="js/settings.js"></script>
+<script src="js/excelBuilder.js"></script>
+<script src="js/converter.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
